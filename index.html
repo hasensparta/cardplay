@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <!-- تحسين التجاوب ومنع التكبير التلقائي المزعج على الهواتف -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>تكرار - بطاقات التكرار المتباعد</title>
+  
+  <!-- استيراد خط Tajawal من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --font-arabic: 'Tajawal', sans-serif;
+      --font-english: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      /* المظهر الفاتح الافتراضي */
+      --bg-primary: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #e0e7ff;
+      --border: #e2e8f0;
+      
+      /* ألوان التقييم اللطيفة */
+      --easy: #10b981;
+      --easy-hover: #059669;
+      --easy-light: #d1fae5;
+      --medium: #f59e0b;
+      --medium-hover: #d97706;
+      --medium-light: #fef3c7;
+      --hard: #ef4444;
+      --hard-hover: #dc2626;
+      --hard-light: #fee2e2;
+      
+      /* الظلال الفاخرة */
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(99, 102, 241, 0.05), 0 8px 10px -6px rgba(99, 102, 241, 0.05);
+      --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+      
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1.5rem;
+      --radius-full: 9999px;
+      
+      --transition-fast: 0.15s ease;
+      --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* قيم المظهر الداكن */
+    [data-theme="dark"] {
+      --bg-primary: #090d16;
+      --bg-card: #131b2e;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #475569;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-light: rgba(99, 102, 241, 0.15);
+      --border: #1e293b;
+      
+      --easy-light: rgba(16, 185, 129, 0.15);
+      --medium-light: rgba(245, 158, 11, 0.15);
+      --hard-light: rgba(239, 68, 68, 0.15);
+      
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-arabic);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+    }
+
+    /* الهيدر العلوي */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1.5rem;
+      height: 70px;
+      background-color: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color var(--transition-normal), border var(--transition-normal);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .header-btn:hover {
+      transform: scale(1.05);
+      background-color: var(--border);
+    }
+
+    .header-btn:active {
+      transform: scale(0.95);
+    }
+
+    .app-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    /* الشاشات الرئيسية */
+    .app-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn var(--transition-normal);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* شاشة البداية */
+    #screen-home {
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .hero-section {
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* زر ابدأ الدائري الرائع */
+    .start-session-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0;
+    }
+
+    .btn-start-ring {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: var(--transition-normal);
+      touch-action: manipulation;
+    }
+
+    .btn-start-ring:hover {
+      transform: scale(1.03);
+      border-color: var(--primary);
+    }
+
+    .btn-start-ring:active {
+      transform: scale(0.97);
+    }
+
+    .btn-start-pulse {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      animation: pulseGlow 2.5s infinite;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { opacity: 0.2; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    .btn-start-content {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-start-text {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .btn-start-badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* الإحصائيات السريعة بالرئيسية */
+    .home-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    .home-stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: var(--transition-normal);
+    }
+
+    .home-stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .home-stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .home-stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* رسالة الترحيب عند بدء الاستخدام أول مرة */
+    .welcome-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .welcome-card-icon {
+      font-size: 3rem;
+      animation: wave 1.5s infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(15deg); }
+    }
+
+    .welcome-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .welcome-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-arabic);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-action:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    /* شاشة المراجعة / الجلسة */
+    #screen-session {
+      justify-content: space-between;
+    }
+
+    .session-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .btn-exit-session {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-arabic);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      touch-action: manipulation;
+    }
+
+    .session-progress-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 6px;
+      background-color: var(--border);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #10b981);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* منطقة البطاقة المتقلبة 3D */
+    .card-viewport {
+      perspective: 1200px;
+      width: 100%;
+      height: 340px;
+      margin: auto 0;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform var(--transition-slow);
+      cursor: pointer;
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* وجه البطاقة الأمامي */
+    .card-word {
+      font-family: var(--font-english);
+      font-size: 2.5rem;
+      font-weight: 800;
+      direction: ltr;
+      word-break: break-word;
+    }
+
+    .btn-speak {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-speak:hover {
+      transform: scale(1.1);
+    }
+
+    .btn-speak:active {
+      transform: scale(0.9);
+    }
+
+    .flip-helper {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      position: absolute;
+      bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* وجه البطاقة الخلفي */
+    .card-meaning {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .card-sentence-container {
+      border-top: 1px dashed var(--border);
+      padding-top: 1.25rem;
+      width: 100%;
+    }
+
+    .card-sentence-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-sentence {
+      font-family: var(--font-english);
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      direction: ltr;
+      line-height: 1.5;
+    }
+
+    .btn-edit-card-shortcut {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 50%;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-edit-card-shortcut:hover {
+      color: var(--primary);
+      background-color: var(--bg-primary);
+    }
+
+    /* أزرار التقييم للمراجعة */
+    .session-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--transition-normal), transform var(--transition-normal);
+    }
+
+    .session-actions.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-rate {
+      flex: 1;
+      height: 54px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-arabic);
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-rate:active {
+      transform: scale(0.96);
+    }
+
+    .btn-rate-hard {
+      background-color: var(--hard);
+    }
+    .btn-rate-hard:hover {
+      background-color: var(--hard-hover);
+    }
+
+    .btn-rate-medium {
+      background-color: var(--medium);
+    }
+    .btn-rate-medium:hover {
+      background-color: var(--medium-hover);
+    }
+
+    .btn-rate-easy {
+      background-color: var(--easy);
+    }
+    .btn-rate-easy:hover {
+      background-color: var(--easy-hover);
+    }
+
+    /* النوافذ المنبثقة (Modals) */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(9, 13, 22, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity var(--transition-normal);
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 450px;
+      box-shadow: var(--shadow-card);
+      transform: scale(0.9) translateY(20px);
+      opacity: 0;
+      transition: transform var(--transition-normal), opacity var(--transition-normal);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-backdrop.active .modal-container {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .btn-close-modal {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      max-height: 70vh;
+    }
+
+    /* نماذج الإدخال */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 0 1rem;
+      font-family: var(--font-arabic);
+      font-size: 0.95rem;
+      transition: var(--transition-fast);
+    }
+
+    .form-input.en {
+      font-family: var(--font-english);
+      direction: ltr;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-arabic);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border);
+    }
+
+    /* نافذة النتائج المنبثقة */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-item-full {
+      grid-column: span 2;
+    }
+
+    .result-pill {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .result-pill-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+
+    .result-pill-lbl {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .results-chart-container {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .results-chart-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .bar-chart-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bar-chart-lbl {
+      width: 70px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .bar-chart-track {
+      flex: 1;
+      height: 12px;
+      background-color: var(--bg-primary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .bar-chart-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      width: 0%;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bar-chart-fill.easy { background-color: var(--easy); }
+    .bar-chart-fill.medium { background-color: var(--medium); }
+    .bar-chart-fill.hard { background-color: var(--hard); }
+
+    .bar-chart-count {
+      width: 25px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    /* الشريط الجانبي (Sidebar) */
+    .sidebar-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(9, 13, 22, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-normal);
+    }
+
+    .sidebar-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 320px;
+      height: 100%;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-normal);
+      transform: translateX(0);
+    }
+
+    /* عند تفعيل الشريط الجانبي يتحرك للداخل */
+    .sidebar-backdrop.active + .sidebar {
+      transform: translateX(320px);
+    }
+
+    .sidebar-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* صناديق Leitner بالإحصائيات */
+    .boxes-stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .box-stat-item {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-stat-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .box-number-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box-interval-lbl {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .box-words-count {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* إدارة الكلمات */
+    .words-manager-container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 300px;
+    }
+
+    .search-filter-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 0 1rem 0 2.25rem;
+      font-family: var(--font-arabic);
+      font-size: 0.85rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-select {
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 0 0.75rem;
+      font-family: var(--font-arabic);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      outline: none;
+    }
+
+    /* قائمة الكلمات في الشريط الجانبي */
+    .words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      overflow-y: auto;
+      max-height: 280px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      background-color: var(--bg-primary);
+    }
+
+    .word-list-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .word-list-item:hover {
+      border-color: var(--primary);
+    }
+
+    .word-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .word-item-eng {
+      font-family: var(--font-english);
+      font-size: 1rem;
+      font-weight: 700;
+      direction: ltr;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .word-item-arb {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .word-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .word-item-box-badge {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-delete-word {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: 50%;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-delete-word:hover {
+      color: var(--hard);
+      background-color: var(--hard-light);
+    }
+
+    .empty-words-list {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      padding: 2rem 0;
+    }
+
+    /* النسخ الاحتياطي */
+    .backup-section {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .backup-buttons-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-backup {
+      flex: 1;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-arabic);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .btn-backup:hover {
+      background-color: var(--border);
+    }
+
+    /* نظام الإشعارات العائمة (Toasts) */
+    .toast-container {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 90%;
+      max-width: 350px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: auto;
+      animation: slideUp var(--transition-normal);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .toast.success {
+      border-right: 4px solid var(--easy);
+    }
+
+    .toast.error {
+      border-right: 4px solid var(--hard);
+    }
+
+    .toast.info {
+      border-right: 4px solid var(--primary);
+    }
+
+    /* فئة الإخفاء العام */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هيدر التطبيق -->
+  <header class="app-header">
+    <div class="header-actions">
+      <!-- زر القائمة الجانبية -->
+      <button class="header-btn" id="btn-menu" aria-label="القائمة والإحصائيات">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <div class="app-logo">تَكْرَار</div>
+    
+    <!-- زر إضافة بطاقة جديدة -->
+    <button class="header-btn" id="btn-add-card" aria-label="إضافة بطاقة جديدة">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+  </header>
+
+  <!-- المحتوى الرئيسي للموقع -->
+  <main class="app-content">
+    
+    <!-- 1. شاشة البداية / الرئيسية -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-section">
+        <h2 class="hero-title">تعلم الإنجليزية بذكاء</h2>
+        <p class="hero-subtitle">نظام التكرار المتباعد Leitner المتقدم</p>
+      </div>
+
+      <!-- محتوى الترحيب الافتراضي (إذا لم توجد كلمات) -->
+      <div id="welcome-onboarding" class="welcome-card hidden">
+        <div class="welcome-card-icon">👋</div>
+        <h3>أهلاً بك في تطبيق تَكْرَار</h3>
+        <p>لا توجد بطاقات تعليمية حتى الآن. ابدأ بكتابة كلماتك الخاصة أو قم بتحميل كلمات تجريبية جاهزة للبدء فوراً!</p>
+        <button class="btn-action" id="btn-load-samples">إضافة كلمات تجريبية</button>
+      </div>
+
+      <!-- زر ابدأ المراجعة -->
+      <div id="start-session-area" class="start-session-container">
+        <div class="btn-start-ring" id="btn-start-session">
+          <div class="btn-start-pulse"></div>
+          <div class="btn-start-content">
+            <span class="btn-start-text">ابدأ</span>
+            <span class="btn-start-badge" id="lbl-due-count">0 بطاقة</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- الإحصائيات السريعة بالصفحة الرئيسية -->
+      <div class="home-stats-grid">
+        <div class="home-stat-card">
+          <span class="home-stat-val" id="stat-home-total">0</span>
+          <span class="home-stat-lbl">إجمالي الكلمات</span>
+        </div>
+        <div class="home-stat-card">
+          <span class="home-stat-val" id="stat-home-due">0</span>
+          <span class="home-stat-lbl">مستحق اليوم</span>
+        </div>
+        <div class="home-stat-card">
+          <span class="home-stat-val" id="stat-home-learned">0</span>
+          <span class="home-stat-lbl">العلبة 5 (مكتمل)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. شاشة المراجعة (الجلسة) -->
+    <section id="screen-session" class="screen">
+      <div class="session-header">
+        <button class="btn-exit-session" id="btn-exit-session">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="transform: scaleX(-1);"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          خروج
+        </button>
+        <span class="session-progress-text" id="lbl-session-progress">البطاقة 0 من 0</span>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="session-progress-bar"></div>
+      </div>
+
+      <!-- منطقة البطاقة -->
+      <div class="card-viewport">
+        <div class="card-inner" id="flashcard">
+          
+          <!-- الوجه الأمامي للبطاقة -->
+          <div class="card-front">
+            <span class="card-word" id="lbl-card-front-word">Word</span>
+            
+            <button class="btn-speak" id="btn-speak-word" title="نطق الكلمة">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            
+            <div class="flip-helper">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+              انقر لقلب البطاقة
+            </div>
+          </div>
+          
+          <!-- الوجه الخلفي للبطاقة -->
+          <div class="card-back">
+            <!-- زر تعديل سريع للبطاقة أثناء المراجعة -->
+            <button class="btn-edit-card-shortcut" id="btn-edit-session-card" title="تعديل هذه البطاقة">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </button>
+            
+            <span class="card-meaning" id="lbl-card-back-meaning">المعنى بالعربية</span>
+            
+            <div class="card-sentence-container">
+              <div class="card-sentence-label">جملة تذكيرية:</div>
+              <p class="card-sentence" id="lbl-card-back-sentence">This is an example sentence using the word.</p>
+            </div>
+            
+            <div class="flip-helper">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+              انقر للعودة للوجه الآخر
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- أزرار التقييم التفاعلية بعد قلب الكارت -->
+      <div class="session-actions" id="session-actions-panel">
+        <button class="btn-rate btn-rate-hard" data-rate="hard">
+          صعب
+        </button>
+        <button class="btn-rate btn-rate-medium" data-rate="medium">
+          متوسط
+        </button>
+        <button class="btn-rate btn-rate-easy" data-rate="easy">
+          سهل
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- الشريط الجانبي (Sidebar) للكلمات والإحصائيات -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3 class="modal-title">الإحصائيات والكلمات</h3>
+      <button class="btn-close-modal" id="btn-close-sidebar">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <div class="sidebar-content">
+      <!-- قسم صناديق لايتنر -->
+      <div>
+        <h4 class="sidebar-section-title">توزيع الصناديق (Leitner)</h4>
+        <div class="boxes-stat-list" id="sidebar-boxes-list">
+          <!-- سيتم توليد العناصر برمجياً -->
+        </div>
+      </div>
+      
+      <!-- قسم قائمة جميع الكلمات -->
+      <div class="words-manager-container">
+        <h4 class="sidebar-section-title">قائمة الكلمات والبطاقات</h4>
+        
+        <div class="search-filter-box">
+          <div class="search-input-wrapper">
+            <input type="text" class="search-input" id="sidebar-search" placeholder="ابحث عن كلمة...">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+          </div>
+          <select class="filter-select" id="sidebar-filter">
+            <option value="all">كل البطاقات</option>
+            <option value="due">مستحقة للمراجعة اليوم</option>
+            <option value="box1">الصندوق 1 (يومي)</option>
+            <option value="box2">الصندوق 2 (3 أيام)</option>
+            <option value="box3">الصندوق 3 (7 أيام)</option>
+            <option value="box4">الصندوق 4 (14 يوم)</option>
+            <option value="box5">الصندوق 5 (30 يوم)</option>
+          </select>
+        </div>
+
+        <div class="words-list" id="sidebar-words-list">
+          <!-- قائمة الكلمات تولد برمجياً -->
+        </div>
+      </div>
+
+      <!-- قسم النسخ الاحتياطي وتصدير البيانات -->
+      <div class="backup-section">
+        <h4 class="sidebar-section-title">بيانات التطبيق</h4>
+        <div class="backup-buttons-row">
+          <button class="btn-backup" id="btn-export-json">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+            تصدير JSON
+          </button>
+          <button class="btn-backup" id="btn-import-json">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M12 15V3M17 10l-5 5-5-5"></path></svg>
+            استيراد JSON
+          </button>
+        </div>
+        <input type="file" id="file-import-input" accept=".json" class="hidden">
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3. نافذة منبثقة لإضافة / تعديل الكلمات -->
+  <div class="modal-backdrop" id="modal-card-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lbl-modal-card-title">إضافة بطاقة جديدة</h3>
+        <button class="btn-close-modal" id="btn-close-card-modal">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-card" onsubmit="return false;">
+          <input type="hidden" id="input-card-id">
+          <div class="form-group">
+            <label class="form-label" for="input-word">الكلمة بالإنجليزية</label>
+            <input type="text" class="form-input en" id="input-word" placeholder="e.g. Challenge" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="input-meaning">المعنى بالعربية</label>
+            <input type="text" class="form-input" id="input-meaning" placeholder="مثال: تحدي" required autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="input-sentence">جملة إنجليزية لتذكر الكلمة</label>
+            <input type="text" class="form-input en" id="input-sentence" placeholder="e.g. Life is full of challenges." required autocomplete="off">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="btn-cancel-card">إلغاء</button>
+            <button type="submit" class="btn-action" id="btn-save-card">حفظ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. نافذة نتائج الجلسة المنبثقة -->
+  <div class="modal-backdrop" id="modal-results-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">🎉 اكتملت المراجعة اليومية!</h3>
+      </div>
+      <div class="modal-body">
+        <div class="results-grid">
+          <div class="result-pill result-item-full">
+            <div class="result-pill-val" id="lbl-result-total" style="color: var(--primary);">0</div>
+            <div class="result-pill-lbl">إجمالي الكلمات التي تمت مراجعتها</div>
+          </div>
+          <div class="result-pill">
+            <div class="result-pill-val" id="lbl-result-new" style="color: var(--primary);">0</div>
+            <div class="result-pill-lbl">كلمات جديدة لأول مرة</div>
+          </div>
+          <div class="result-pill">
+            <div class="result-pill-val" id="lbl-result-repeated" style="color: var(--text-secondary);">0</div>
+            <div class="result-pill-lbl">تمت إعادتها للجلسة</div>
+          </div>
+        </div>
+
+        <!-- مخطط توزيع الأجوبة -->
+        <div class="results-chart-container">
+          <h4 class="results-chart-title">توزيع تقييماتك في هذه الجولة:</h4>
+          
+          <div class="bar-chart-row">
+            <span class="bar-chart-lbl">سهل</span>
+            <div class="bar-chart-track">
+              <div class="bar-chart-fill easy" id="chart-easy-fill"></div>
+            </div>
+            <span class="bar-chart-count" id="lbl-chart-easy-count">0</span>
+          </div>
+
+          <div class="bar-chart-row">
+            <span class="bar-chart-lbl">متوسط</span>
+            <div class="bar-chart-track">
+              <div class="bar-chart-fill medium" id="chart-medium-fill"></div>
+            </div>
+            <span class="bar-chart-count" id="lbl-chart-medium-count">0</span>
+          </div>
+
+          <div class="bar-chart-row">
+            <span class="bar-chart-lbl">صعب</span>
+            <div class="bar-chart-track">
+              <div class="bar-chart-fill hard" id="chart-hard-fill"></div>
+            </div>
+            <span class="bar-chart-count" id="lbl-chart-hard-count">0</span>
+          </div>
+        </div>
+
+        <div class="form-actions" style="justify-content: center; margin-top: 2rem;">
+          <button class="btn-action" id="btn-close-results" style="width: 100%;">العودة للرئيسية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية التنبيهات المنبثقة السريعة -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- منطق التطبيق البرمجي الرئيسي -->
+  <script>
+    /*
+     * ==========================================
+     *  شرح تثبيت التطبيق كـ PWA على الهاتف والحاسوب
+     * ==========================================
+     * تطبيق "تكرار" مجهز ليعمل كتطبيق PWA متكامل بدون اتصال بالإنترنت. لتثبيته:
+     * 1. يجب رفع الملفين (english_card.html و sw.js) على خادم يدعم HTTPS (أو تشغيله محلياً عبر localhost).
+     * 2. عند فتح التطبيق في المتصفح (مثال: Chrome على أندرويد أو Safari على iOS):
+     *    - في Chrome/Edge: ستظهر أيقونة تثبيت في شريط العنوان أو خيار "تثبيت التطبيق" (Install App) في القائمة.
+     *    - في Safari (على الآيفون): اضغط على زر المشاركة (Share) ثم اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).
+     * 3. سيظهر التطبيق كأيقونة على شاشتك الرئيسية ويعمل بملء الشاشة بدون أشرطة المتصفح، حتى مع انقطاع الشبكة.
+     */
+
+    // فترات المراجعة بنظام لايتنر (بالأيام) للصناديق من 1 إلى 5
+    const boxIntervals = [1, 3, 7, 14, 30];
+
+    // ==========================================
+    //  إدارة قاعدة البيانات المحلية (IndexedDB Wrapper)
+    // ==========================================
+    const DB = {
+      dbName: 'LeitnerFlashcardsDB',
+      dbVersion: 1,
+      db: null,
+
+      init() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(this.dbName, this.dbVersion);
+          request.onerror = (e) => reject(e);
+          request.onsuccess = (e) => {
+            this.db = e.target.result;
+            resolve(this.db);
+          };
+          request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('cards')) {
+              db.createObjectStore('cards', { keyPath: 'id', autoIncrement: true });
+            }
+            if (!db.objectStoreNames.contains('settings')) {
+              db.createObjectStore('settings');
+            }
+          };
+        });
+      },
+
+      getAllCards() {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('cards', 'readonly');
+          const store = tx.objectStore('cards');
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      addCard(card) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('cards', 'readwrite');
+          const store = tx.objectStore('cards');
+          const req = store.add(card);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      updateCard(card) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('cards', 'readwrite');
+          const store = tx.objectStore('cards');
+          const req = store.put(card);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      deleteCard(id) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('cards', 'readwrite');
+          const store = tx.objectStore('cards');
+          const req = store.delete(id);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      getSetting(key, defaultValue) {
+        return new Promise((resolve) => {
+          const tx = this.db.transaction('settings', 'readonly');
+          const store = tx.objectStore('settings');
+          const req = store.get(key);
+          req.onsuccess = () => resolve(req.result !== undefined ? req.result : defaultValue);
+          req.onerror = () => resolve(defaultValue);
+        });
+      },
+
+      setSetting(key, value) {
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction('settings', 'readwrite');
+          const store = tx.objectStore('settings');
+          const req = store.put(value, key);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      }
+    };
+
+    // ==========================================
+    //  حالة التطبيق العامة (App State)
+    // ==========================================
+    const state = {
+      allCards: [],          // كل البطاقات المسجلة
+      dueCards: [],          // البطاقات المستحقة والجديدة لليوم
+      sessionCards: [],      // صف البطاقات النشط في الجلسة (بما في ذلك المعاد جدولته)
+      sessionIndex: 0,       // مؤشر البطاقة الحالية بالجلسة
+      sessionStats: {        // إحصائيات الجلسة الحالية لتقرير النهاية
+        reviewed: 0,
+        new: 0,
+        repeated: 0,
+        easy: 0,
+        medium: 0,
+        hard: 0
+      },
+      theme: 'light'         // المظهر الافتراضي
+    };
+
+    // ==========================================
+    //  دوال مساعدة لجدولة التواريخ
+    // ==========================================
+    function getTodayString() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr);
+      d.setDate(d.getDate() + days);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // ==========================================
+    //  نظام الإشعارات اللحظية (Toast System)
+    // ==========================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      
+      let icon = '';
+      if (type === 'success') {
+        icon = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      } else if (type === 'error') {
+        icon = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      } else {
+        icon = `<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+      }
+      
+      toast.innerHTML = `${icon} <span>${message}</span>`;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.animation = 'slideUp 0.3s ease reverse';
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ==========================================
+    //  توليد المظهر الخارجي وإعدادات الـ PWA
+    // ==========================================
+    
+    // رسم وتوليد الأيقونة المخصصة للتطبيق باستخدام Canvas
+    function generateAppIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // خلفية متدرجة حديثة
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#6366f1');
+      grad.addColorStop(1, '#10b981');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      // رسم بطاقة علوية مائلة
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+      ctx.shadowBlur = size * 0.06;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = size * 0.03;
+
+      const cardWidth = size * 0.5;
+      const cardHeight = size * 0.65;
+      const centerX = size / 2;
+      const centerY = size / 2;
+
+      // بطاقة الخلفية
+      ctx.save();
+      ctx.translate(centerX - size * 0.05, centerY - size * 0.02);
+      ctx.rotate(-0.12);
+      drawRoundedRect(ctx, -cardWidth/2, -cardHeight/2, cardWidth, cardHeight, size * 0.06);
+      ctx.restore();
+
+      // بطاقة المقدمة
+      ctx.save();
+      ctx.translate(centerX + size * 0.04, centerY + size * 0.04);
+      ctx.rotate(0.06);
+      ctx.fillStyle = '#ffffff';
+      drawRoundedRect(ctx, -cardWidth/2, -cardHeight/2, cardWidth, cardHeight, size * 0.06);
+
+      // كتابة حرف عربي "ت" (تكرار) و "A" بالإنجليزية داخل الكرت
+      ctx.fillStyle = '#6366f1';
+      ctx.font = `bold ${size * 0.16}px Tajawal, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('تَ', 0, -size * 0.08);
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = `bold ${size * 0.14}px system-ui, sans-serif`;
+      ctx.fillText('A', 0, size * 0.08);
+      ctx.restore();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function drawRoundedRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // إعداد وإنشاء الـ Manifest ديناميكيًا وحقنه في الصفحة
+    function initPWA() {
+      try {
+        const icon192 = generateAppIcon(192);
+        const icon512 = generateAppIcon(512);
+
+        const manifest = {
+          name: "تكرار - بطاقات التكرار المتباعد",
+          short_name: "تكرار",
+          description: "تطبيق ذكي لتعلم كلمات اللغة الإنجليزية بنظام لايتنر المتباعد وحفظها بالذاكرة طويلة المدى.",
+          start_url: "./english_card.html",
+          display: "standalone",
+          background_color: "#090d16",
+          theme_color: "#6366f1",
+          orientation: "portrait",
+          icons: [
+            {
+              src: icon192,
+              sizes: "192x192",
+              type: "image/png"
+            },
+            {
+              src: icon512,
+              sizes: "512x512",
+              type: "image/png"
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestURL;
+        document.head.appendChild(link);
+      } catch (err) {
+        console.error("فشل إعداد Manifest ديناميكيًا:", err);
+      }
+
+      // تسجيل الـ Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('تم تسجيل Service Worker بنجاح!', reg.scope))
+            .catch(err => console.warn('فشل تسجيل Service Worker:', err));
+        });
+      }
+    }
+
+    // ==========================================
+    //  تحديث واجهة المستخدم والبيانات والإحصائيات
+    // ==========================================
+    async function refreshData() {
+      // جلب جميع البطاقات من قاعدة البيانات
+      state.allCards = await DB.getAllCards();
+      
+      const today = getTodayString();
+      
+      // الكلمات المستحقة للمراجعة: nextReviewDate <= اليوم أو الكلمات التي لم تُراجع مطلقاً
+      state.dueCards = state.allCards.filter(card => {
+        return card.nextReviewDate <= today || card.reviewCount === 0;
+      });
+
+      // ترتيب الكلمات المستحقة: الكلمات الجديدة أولاً (reviewCount === 0) ثم المجدولة
+      state.dueCards.sort((a, b) => {
+        if (a.reviewCount === 0 && b.reviewCount !== 0) return -1;
+        if (b.reviewCount === 0 && a.reviewCount !== 0) return 1;
+        return a.nextReviewDate.localeCompare(b.nextReviewDate);
+      });
+
+      updateUIElements();
+    }
+
+    function updateUIElements() {
+      const totalCount = state.allCards.length;
+      const dueCount = state.dueCards.length;
+      
+      // إحصائيات الصفحة الرئيسية
+      document.getElementById('stat-home-total').textContent = totalCount;
+      document.getElementById('stat-home-due').textContent = dueCount;
+      
+      const box5Count = state.allCards.filter(c => c.box === 5).length;
+      document.getElementById('stat-home-learned').textContent = box5Count;
+
+      // شارة زر "ابدأ"
+      const lblDueCount = document.getElementById('lbl-due-count');
+      lblDueCount.textContent = `${dueCount} بطاقة`;
+
+      const startPulse = document.querySelector('.btn-start-pulse');
+      if (dueCount > 0) {
+        lblDueCount.style.backgroundColor = 'var(--easy)';
+        startPulse.style.display = 'block';
+      } else {
+        lblDueCount.style.backgroundColor = 'var(--text-muted)';
+        startPulse.style.display = 'none';
+      }
+
+      // شاشة الترحيب في حالة عدم وجود أي كلمة
+      const onboarding = document.getElementById('welcome-onboarding');
+      const startArea = document.getElementById('start-session-area');
+      
+      if (totalCount === 0) {
+        onboarding.classList.remove('hidden');
+        startArea.classList.add('hidden');
+      } else {
+        onboarding.classList.add('hidden');
+        startArea.classList.remove('hidden');
+      }
+
+      // تحديث الشريط الجانبي (إحصائيات الصناديق)
+      renderSidebarStats();
+      // تحديث قائمة الكلمات في الشريط الجانبي
+      filterAndRenderSidebarWords();
+    }
+
+    function renderSidebarStats() {
+      const listContainer = document.getElementById('sidebar-boxes-list');
+      listContainer.innerHTML = '';
+
+      for (let box = 1; box <= 5; box++) {
+        const count = state.allCards.filter(c => c.box === box).length;
+        const intervalText = getBoxIntervalText(box);
+
+        const item = document.createElement('div');
+        item.className = 'box-stat-item';
+        item.innerHTML = `
+          <div class="box-stat-info">
+            <span class="box-number-badge">${box}</span>
+            <span class="box-interval-lbl">تراجع كل: ${intervalText}</span>
+          </div>
+          <span class="box-words-count">${count} كارت</span>
+        `;
+        listContainer.appendChild(item);
+      }
+    }
+
+    function getBoxIntervalText(box) {
+      switch (box) {
+        case 1: return 'يوم واحد';
+        case 2: return '3 أيام';
+        case 3: return '7 أيام';
+        case 4: return '14 يوم';
+        case 5: return '30 يوم';
+        default: return '';
+      }
+    }
+
+    // تصفية وعرض قائمة الكلمات في الشريط الجانبي
+    function filterAndRenderSidebarWords() {
+      const searchVal = document.getElementById('sidebar-search').value.toLowerCase().trim();
+      const filterVal = document.getElementById('sidebar-filter').value;
+      const listContainer = document.getElementById('sidebar-words-list');
+      listContainer.innerHTML = '';
+
+      const filtered = state.allCards.filter(card => {
+        // فلترة بالبحث (الكلمة الإنجليزية أو معناها العربي)
+        const matchSearch = card.word.toLowerCase().includes(searchVal) || card.meaning.toLowerCase().includes(searchVal);
+        
+        // فلترة بالنوع أو الصندوق
+        let matchFilter = true;
+        if (filterVal === 'due') {
+          matchFilter = state.dueCards.some(dueCard => dueCard.id === card.id);
+        } else if (filterVal.startsWith('box')) {
+          const boxNum = parseInt(filterVal.replace('box', ''));
+          matchFilter = card.box === boxNum;
+        }
+
+        return matchSearch && matchFilter;
+      });
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = '<div class="empty-words-list">لا توجد بطاقات مطابقة للمواصفات.</div>';
+        return;
+      }
+
+      filtered.forEach(card => {
+        const item = document.createElement('div');
+        item.className = 'word-list-item';
+        item.innerHTML = `
+          <div class="word-item-info">
+            <span class="word-item-eng">${escapeHtml(card.word)}</span>
+            <span class="word-item-arb">${escapeHtml(card.meaning)}</span>
+          </div>
+          <div class="word-item-meta">
+            <span class="word-item-box-badge">علبة ${card.box}</span>
+            <button class="btn-delete-word" data-id="${card.id}" title="حذف البطاقة">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+            </button>
+          </div>
+        `;
+        
+        // النقر على عنصر القائمة لفتحه في مودال التعديل
+        item.addEventListener('click', (e) => {
+          if (e.target.closest('.btn-delete-word')) return; // عدم التفعيل عند حذف الكلمة
+          openCardModal(card);
+        });
+
+        // النقر على حذف
+        item.querySelector('.btn-delete-word').addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const cardId = parseInt(e.currentTarget.getAttribute('data-id'));
+          if (confirm('هل أنت متأكد من رغبتك في حذف هذه البطاقة؟ لا يمكن التراجع عن هذا الإجراء.')) {
+            await DB.deleteCard(cardId);
+            showToast('تم حذف البطاقة بنجاح', 'success');
+            await refreshData();
+          }
+        });
+
+        listContainer.appendChild(item);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ==========================================
+    //  إدارة الجلسات والمراجعات (Leitner Logic)
+    // ==========================================
+    function startReviewSession() {
+      if (state.dueCards.length === 0) {
+        showToast('لا توجد مراجعات مستحقة اليوم. يمكنك إضافة كلمات جديدة!', 'info');
+        return;
+      }
+
+      // إعداد كشف بطاقات الجلسة الحالية
+      state.sessionCards = [...state.dueCards];
+      state.sessionIndex = 0;
+      
+      // تصفير إحصائيات الجلسة
+      state.sessionStats = {
+        reviewed: 0,
+        new: 0,
+        repeated: 0,
+        easy: 0,
+        medium: 0,
+        hard: 0
+      };
+
+      // التحول لشاشة المراجعة
+      switchScreen('screen-session');
+      renderSessionCard();
+    }
+
+    function renderSessionCard() {
+      // إغلاق أي قلب حالي للكارت وإخفاء أزرار التقييم
+      const cardEl = document.getElementById('flashcard');
+      cardEl.classList.remove('is-flipped');
+      document.getElementById('session-actions-panel').classList.remove('visible');
+
+      // التحقق من نهاية الجلسة
+      if (state.sessionIndex >= state.sessionCards.length) {
+        finishSession();
+        return;
+      }
+
+      const currentCard = state.sessionCards[state.stateCurrentCardIndex()];
+      if (!currentCard) return;
+
+      // تحديث نصوص البطاقة
+      document.getElementById('lbl-card-front-word').textContent = currentCard.word;
+      document.getElementById('lbl-card-back-meaning').textContent = currentCard.meaning;
+      document.getElementById('lbl-card-back-sentence').textContent = currentCard.sentence;
+
+      // تحديث شريط التقدم
+      // ملحوظة: طول الجلسة قد يزداد ديناميكيًا عند الضغط على "صعب" وإعادة إدراج كروت
+      const totalInSession = state.sessionCards.length;
+      const progressPercent = (state.sessionIndex / totalInSession) * 100;
+      
+      document.getElementById('lbl-session-progress').textContent = `البطاقة ${state.sessionIndex + 1} من ${totalInSession}`;
+      document.getElementById('session-progress-bar').style.width = `${progressPercent}%`;
+      
+      // نطق الكلمة تلقائيًا عند ظهورها (إذا رغب المستخدم)
+      setTimeout(() => {
+        speakWord(currentCard.word);
+      }, 300);
+    }
+
+    // مساعدة لجلب الكارت الحالي في الجلسة بطريقة آمنة
+    state.stateCurrentCardIndex = function() {
+      return this.sessionIndex;
+    };
+
+    // معالجة اختيار تقييم الجودة من قبل المستخدم
+    async function handleCardEvaluation(rating) {
+      const currentIndex = state.sessionIndex;
+      const currentCard = state.sessionCards[currentIndex];
+      const today = getTodayString();
+
+      // زيادة التعداد
+      if (currentCard.reviewCount === 0) {
+        state.sessionStats.new++;
+      }
+      
+      if (currentCard.reinserted) {
+        state.sessionStats.repeated++;
+      } else {
+        state.sessionStats.reviewed++;
+      }
+
+      let newBox = currentCard.box;
+      let shouldReinsert = false;
+
+      if (rating === 'easy') {
+        newBox = Math.min(currentCard.box + 1, 5);
+        state.sessionStats.easy++;
+      } else if (rating === 'medium') {
+        newBox = currentCard.box;
+        state.sessionStats.medium++;
+      } else if (rating === 'hard') {
+        newBox = Math.max(currentCard.box - 1, 1);
+        state.sessionStats.hard++;
+
+        // إذا لم يكن قد تم إعادته مسبقًا في الجلسة، أعد إدراجه في نهاية القائمة
+        if (!currentCard.reinserted) {
+          shouldReinsert = true;
+        }
+      }
+
+      // جدولة الموعد الجديد
+      const days = boxIntervals[newBox - 1];
+      const nextDate = addDays(today, days);
+
+      // تحديث كائن البطاقة في قاعدة البيانات
+      const updatedCard = {
+        ...currentCard,
+        box: newBox,
+        nextReviewDate: nextDate,
+        reviewCount: currentCard.reviewCount + 1,
+        lastReviewDate: today
+      };
+
+      // حذف الإشارات المؤقتة قبل الحفظ بقاعدة البيانات
+      const cleanCard = { ...updatedCard };
+      delete cleanCard.reinserted;
+      
+      await DB.updateCard(cleanCard);
+
+      // إضافة البطاقة لنهاية الجلسة المفتوحة إذا كانت صعبة ولم تعاد من قبل
+      if (shouldReinsert) {
+        const reinsertedCard = {
+          ...updatedCard,
+          reinserted: true // علامة لئلا يكرر
+        };
+        state.sessionCards.push(reinsertedCard);
+      }
+
+      // الانتقال الفوري للبطاقة التالية
+      state.sessionIndex++;
+      
+      // تأخير بسيط لمنح تجربة بصرية سلسلة لانقلاب الكرت
+      setTimeout(() => {
+        renderSessionCard();
+      }, 150);
+    }
+
+    function finishSession() {
+      // شريط تقدم مكتمل تماماً
+      document.getElementById('session-progress-bar').style.width = `100%`;
+      
+      // إظهار نافذة النتائج الإحصائية
+      const stats = state.sessionStats;
+      document.getElementById('lbl-result-total').textContent = stats.reviewed;
+      document.getElementById('lbl-result-new').textContent = stats.new;
+      document.getElementById('lbl-result-repeated').textContent = stats.repeated;
+
+      // حساب وعرض المخطط
+      const totalAnswers = stats.easy + stats.medium + stats.hard || 1;
+      
+      const easyPct = (stats.easy / totalAnswers) * 100;
+      const mediumPct = (stats.medium / totalAnswers) * 100;
+      const hardPct = (stats.hard / totalAnswers) * 100;
+
+      document.getElementById('chart-easy-fill').style.width = `${easyPct}%`;
+      document.getElementById('lbl-chart-easy-count').textContent = stats.easy;
+
+      document.getElementById('chart-medium-fill').style.width = `${mediumPct}%`;
+      document.getElementById('lbl-chart-medium-count').textContent = stats.medium;
+
+      document.getElementById('chart-hard-fill').style.width = `${hardPct}%`;
+      document.getElementById('lbl-chart-hard-count').textContent = stats.hard;
+
+      openModal('modal-results-backdrop');
+    }
+
+    // ==========================================
+    //  محرك نطق الكلمات (Web Speech API)
+    // ==========================================
+    function speakWord(word) {
+      if ('speechSynthesis' in window) {
+        // إلغاء أي نطق حالي فوراً لمنع التداخل
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US';
+        
+        // محاولة اختيار أفضل صوت لغة إنجليزية
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice = voices.find(v => v.lang.startsWith('en-') && v.name.includes('Google')) ||
+                             voices.find(v => v.lang.startsWith('en-'));
+        
+        if (englishVoice) utterance.voice = englishVoice;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        console.warn('نطق الكلمات غير مدعوم في هذا المتصفح.');
+      }
+    }
+
+    // ==========================================
+    //  النوافذ والتبديل (Modals & Navigation)
+    // ==========================================
+    function switchScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+
+    function toggleSidebar(show) {
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (show) {
+        backdrop.classList.add('active');
+      } else {
+        backdrop.classList.remove('active');
+      }
+    }
+
+    // فتح نافذة الإضافة أو التعديل
+    function openCardModal(cardToEdit = null) {
+      const form = document.getElementById('form-card');
+      form.reset();
+      
+      if (cardToEdit) {
+        document.getElementById('lbl-modal-card-title').textContent = "تعديل البطاقة التعليمية";
+        document.getElementById('input-card-id').value = cardToEdit.id;
+        document.getElementById('input-word').value = cardToEdit.word;
+        document.getElementById('input-meaning').value = cardToEdit.meaning;
+        document.getElementById('input-sentence').value = cardToEdit.sentence;
+      } else {
+        document.getElementById('lbl-modal-card-title').textContent = "إضافة بطاقة جديدة";
+        document.getElementById('input-card-id').value = '';
+      }
+      
+      openModal('modal-card-backdrop');
+    }
+
+    // حفظ البطاقة (إضافة أو تعديل)
+    async function saveCard() {
+      const idVal = document.getElementById('input-card-id').value;
+      const wordVal = document.getElementById('input-word').value.trim();
+      const meaningVal = document.getElementById('input-meaning').value.trim();
+      const sentenceVal = document.getElementById('input-sentence').value.trim();
+
+      if (!wordVal || !meaningVal || !sentenceVal) {
+        showToast('يرجى ملء جميع الحقول المطلوبة', 'error');
+        return;
+      }
+
+      if (idVal) {
+        // تعديل بطاقة حالية مع الاحتفاظ ببيانات Leitner القديمة
+        const cardId = parseInt(idVal);
+        const originalCard = state.allCards.find(c => c.id === cardId);
+        
+        if (originalCard) {
+          const updated = {
+            ...originalCard,
+            word: wordVal,
+            meaning: meaningVal,
+            sentence: sentenceVal
+          };
+          await DB.updateCard(updated);
+          showToast('تم تعديل البطاقة بنجاح', 'success');
+        }
+      } else {
+        // إضافة بطاقة جديدة تماماً
+        const newCard = {
+          word: wordVal,
+          meaning: meaningVal,
+          sentence: sentenceVal,
+          box: 1,
+          nextReviewDate: getTodayString(),
+          reviewCount: 0,
+          lastReviewDate: null
+        };
+        await DB.addCard(newCard);
+        showToast('تم إضافة البطاقة بنجاح للعلبة الأولى', 'success');
+      }
+
+      closeModal('modal-card-backdrop');
+      await refreshData();
+      
+      // إذا كنا نعدل أثناء الجلسة، يجب تحديث الكارت الحالي المعروض
+      if (idVal && document.getElementById('screen-session').classList.contains('active')) {
+        const currentCardInSession = state.sessionCards[state.sessionIndex];
+        if (currentCardInSession && currentCardInSession.id === parseInt(idVal)) {
+          currentCardInSession.word = wordVal;
+          currentCardInSession.meaning = meaningVal;
+          currentCardInSession.sentence = sentenceVal;
+          renderSessionCard();
+        }
+      }
+    }
+
+    // إعداد عينات الكلمات عند أول تشغيل
+    async function loadSampleCards() {
+      const samples = [
+        { word: 'Understand', meaning: 'يفهم / يستوعب', sentence: 'Do you understand what I am saying?', box: 1, nextReviewDate: getTodayString(), reviewCount: 0, lastReviewDate: null },
+        { word: 'Grateful', meaning: 'ممتن / شاكر الجميل', sentence: 'I am so grateful for your help.', box: 1, nextReviewDate: getTodayString(), reviewCount: 0, lastReviewDate: null },
+        { word: 'Opportunity', meaning: 'فرصة مناسبة', sentence: 'Do not miss this great opportunity.', box: 1, nextReviewDate: getTodayString(), reviewCount: 0, lastReviewDate: null },
+        { word: 'Challenge', meaning: 'تحدي / يواجه صعوبة', sentence: 'Learning English is an exciting challenge.', box: 1, nextReviewDate: getTodayString(), reviewCount: 0, lastReviewDate: null },
+        { word: 'Consistent', meaning: 'ثابت / متسق في عمله', sentence: 'Consistent practice is key to learning.', box: 1, nextReviewDate: getTodayString(), reviewCount: 0, lastReviewDate: null }
+      ];
+
+      for (const card of samples) {
+        await DB.addCard(card);
+      }
+
+      showToast('تم إضافة الكلمات التجريبية بنجاح!', 'success');
+      await refreshData();
+    }
+
+    // ==========================================
+    //  ميزات النسخ الاحتياطي واستيراد/تصدير JSON
+    // ==========================================
+    async function exportDataAsJSON() {
+      try {
+        const cards = await DB.getAllCards();
+        if (cards.length === 0) {
+          showToast('لا توجد بيانات لتصديرها', 'info');
+          return;
+        }
+
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(cards, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `leitner_flashcards_backup_${getTodayString()}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        showToast('تم تصدير ملف النسخة الاحتياطية بنجاح', 'success');
+      } catch (err) {
+        showToast('فشل تصدير البيانات', 'error');
+        console.error(err);
+      }
+    }
+
+    function triggerJSONImport() {
+      document.getElementById('file-import-input').click();
+    }
+
+    async function importDataFromJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        try {
+          const cardsArray = JSON.parse(event.target.result);
+          if (!Array.isArray(cardsArray)) {
+            showToast('صيغة الملف غير صالحة', 'error');
+            return;
+          }
+
+          let addedCount = 0;
+          for (const card of cardsArray) {
+            // التحقق من صحة الحقول الأساسية
+            if (card.word && card.meaning && card.sentence) {
+              const newCard = {
+                word: card.word,
+                meaning: card.meaning,
+                sentence: card.sentence,
+                box: card.box || 1,
+                nextReviewDate: card.nextReviewDate || getTodayString(),
+                reviewCount: card.reviewCount || 0,
+                lastReviewDate: card.lastReviewDate || null
+              };
+              await DB.addCard(newCard);
+              addedCount++;
+            }
+          }
+
+          showToast(`تم استيراد ${addedCount} بطاقة بنجاح!`, 'success');
+          await refreshData();
+        } catch (err) {
+          showToast('حدث خطأ أثناء قراءة الملف أو تحليله', 'error');
+          console.error(err);
+        }
+      };
+      reader.readAsText(file);
+      // مسح القيمة لتكرار العملية
+      e.target.value = '';
+    }
+
+    // ==========================================
+    //  إدارة الوضع المظلم وسرعة الاستجابة
+    // ==========================================
+    function initTheme() {
+      const hour = new Date().getHours();
+      // تشغيل الوضع المظلم تلقائياً من الساعة 6 مساءً (18) وحتى 6 صباحاً (6)
+      const automaticTheme = (hour >= 18 || hour < 6) ? 'dark' : 'light';
+      applyTheme(automaticTheme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    // ==========================================
+    //  ربط الأحداث بالواجهة (Event Listeners)
+    // ==========================================
+    function setupEventListeners() {
+      // شاشة البداية
+      document.getElementById('btn-start-session').addEventListener('click', startReviewSession);
+      document.getElementById('btn-load-samples').addEventListener('click', loadSampleCards);
+
+      // شاشة الجلسة والمراجعة
+      document.getElementById('btn-exit-session').addEventListener('click', () => {
+        if (confirm('هل أنت متأكد من رغبتك في إنهاء الجلسة والعودة للرئيسية؟ سيتم حفظ تقدمك الحالي.')) {
+          switchScreen('screen-home');
+          refreshData();
+        }
+      });
+
+      // قلب الكارت بالضغط عليه
+      document.getElementById('flashcard').addEventListener('click', (e) => {
+        // منع الانقلاب في حال الضغط على زر التعديل أو زر النطق
+        if (e.target.closest('.btn-speak') || e.target.closest('.btn-edit-card-shortcut')) return;
+        
+        const cardInner = document.getElementById('flashcard');
+        cardInner.classList.toggle('is-flipped');
+        
+        const isFlipped = cardInner.classList.contains('is-flipped');
+        const actionsPanel = document.getElementById('session-actions-panel');
+        
+        if (isFlipped) {
+          actionsPanel.classList.add('visible');
+        } else {
+          actionsPanel.classList.remove('visible');
+        }
+      });
+
+      // نطق الكلمة
+      document.getElementById('btn-speak-word').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const word = document.getElementById('lbl-card-front-word').textContent;
+        speakWord(word);
+      });
+
+      // تعديل سريع من داخل الجلسة
+      document.getElementById('btn-edit-session-card').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentCard = state.sessionCards[state.sessionIndex];
+        if (currentCard) {
+          openCardModal(currentCard);
+        }
+      });
+
+      // أزرار التقييم
+      document.querySelectorAll('.btn-rate').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const rating = e.currentTarget.getAttribute('data-rate');
+          handleCardEvaluation(rating);
+        });
+      });
+
+      // التحكم بالنوافذ المنبثقة والشريط الجانبي
+      document.getElementById('btn-add-card').addEventListener('click', () => openCardModal(null));
+      document.getElementById('btn-cancel-card').addEventListener('click', () => closeModal('modal-card-backdrop'));
+      document.getElementById('btn-close-card-modal').addEventListener('click', () => closeModal('modal-card-backdrop'));
+      
+      document.getElementById('form-card').addEventListener('submit', saveCard);
+
+      // نتائج المراجعة
+      document.getElementById('btn-close-results').addEventListener('click', () => {
+        closeModal('modal-results-backdrop');
+        switchScreen('screen-home');
+        refreshData();
+      });
+
+      // الشريط الجانبي
+      document.getElementById('btn-menu').addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('btn-close-sidebar').addEventListener('click', () => toggleSidebar(false));
+      document.getElementById('sidebar-backdrop').addEventListener('click', () => toggleSidebar(false));
+
+      // البحث والتصفية
+      document.getElementById('sidebar-search').addEventListener('input', filterAndRenderSidebarWords);
+      document.getElementById('sidebar-filter').addEventListener('change', filterAndRenderSidebarWords);
+
+      // النسخ الاحتياطي
+      document.getElementById('btn-export-json').addEventListener('click', exportDataAsJSON);
+      document.getElementById('btn-import-json').addEventListener('click', triggerJSONImport);
+      document.getElementById('file-import-input').addEventListener('change', importDataFromJSON);
+
+      // تصفح الأصوات عند التحديث لتحسين استقرار Web Speech
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {};
+      }
+    }
+
+    // ==========================================
+    //  بدء تشغيل التطبيق (App Init)
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      // إعداد PWA ديناميكياً
+      initPWA();
+      
+      // فتح قاعدة البيانات
+      await DB.init();
+      
+      // تطبيق الثيم ومتابعته تلقائياً عند تغير وقت الجهاز أو تنشيط الصفحة
+      initTheme();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') initTheme();
+      });
+      setInterval(initTheme, 60000); // تحديث المظهر كل دقيقة
+      
+      // ربط الأحداث
+      setupEventListeners();
+      
+      // تحميل وتحديث البيانات بالصفحة
+      await refreshData();
+    });
+  </script>
+</body>
+</html>
